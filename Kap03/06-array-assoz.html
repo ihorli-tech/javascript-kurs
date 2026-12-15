@@ -25,52 +25,111 @@
       </p>
     </section>
     <script>
-    /**
-     * ! Wichtig: In JavaScript sind 'assoziative Arrays' meist Objekte
-     * 
-     * ? In vielen Sprachen meint man mit „assoziativem Array“ Key-Value-Strukturen. In JavaScript nutzt man dafür Objekte (oder Map). Ein echtes Array mit String-Keys ist zwar möglich, aber unüblich und führt oft zu Verwirrung.
-     */
-    console.info("\n***** Objekt als Key-Value (\"assoziativ\") *****");
+      /**
+       * ! Wichtig: In JavaScript sind 'assoziative Arrays' meist Objekte
+       * 
+       * ? In vielen Sprachen meint man mit „assoziativem Array“ Key-Value-Strukturen. In JavaScript nutzt man dafür Objekte (oder Map). Ein echtes Array mit String-Keys ist zwar möglich, aber unüblich und führt oft zu Verwirrung.
+       */
+      console.info("\n***** Objekt als Key-Value (\"assoziativ\") *****");
+      const person = {
+        firstName: "Jörg",
+        lastName: "Aderhold",
+        age: 42
+      };
+      console.log("person: ", person);
+      console.log("Dot-Notation: ", person.firstName);
+      console.log("Bracket-Notation: ", person["laststName"]);
+
+      /** 
+       * * Keys dynamisch setzen & prüfen
+       * 
+       * Bracket-Notation brauchst Du, wenn der Key in einer Variable steckt oder Sonderzeichen enthält.
+      */
+      console.info("\n***** Dynamische Keys & prüfen *****");
+      const settings = {};
+      const key = "theme";
+
+      settings[key] = "dark";
+      settings["font-size"] = "16px";
+
+      console.log(settings);
+
+      console.log("'theme' in settings?", "theme" in settings);
 
 
-    /** 
-     * * Keys dynamisch setzen & prüfen
-     * 
-     * Bracket-Notation brauchst Du, wenn der Key in einer Variable steckt oder Sonderzeichen enthält.
-    */
-    // console.info("\n***** Dynamische Keys & prüfen *****");
+      /**
+       * https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwnProperty:
+       * 
+       * Die hasOwnProperty()-Methode gibt true zurück, wenn die angegebene Eigenschaft eine direkte Eigenschaft des Objekts ist — selbst wenn der Wert null oder undefined ist. Die Methode gibt false zurück, wenn die Eigenschaft vererbt wurde oder überhaupt nicht deklariert wurde. Im Gegensatz zum in Operator prüft diese Methode nicht die angegebene Eigenschaft in der Prototypen-Kette des Objekts.
+       *
+       * Die Methode kann auf den meisten JavaScript-Objekten aufgerufen werden, da die meisten Objekte von Object abstammen und daher dessen Methoden erben. Zum Beispiel ist Array ein Object, sodass Sie die hasOwnProperty()-Methode verwenden können, um zu prüfen, ob ein Index existiert:
+      */
+      console.log("settings.hasOwnProperty('theme')",
+        settings.hasOwnProperty("theme"))
 
-    
-    /**
-     * https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwnProperty:
-     * 
-     * Die hasOwnProperty()-Methode gibt true zurück, wenn die angegebene Eigenschaft eine direkte Eigenschaft des Objekts ist — selbst wenn der Wert null oder undefined ist. Die Methode gibt false zurück, wenn die Eigenschaft vererbt wurde oder überhaupt nicht deklariert wurde. Im Gegensatz zum in Operator prüft diese Methode nicht die angegebene Eigenschaft in der Prototypen-Kette des Objekts.
-     *
-     * Die Methode kann auf den meisten JavaScript-Objekten aufgerufen werden, da die meisten Objekte von Object abstammen und daher dessen Methoden erben. Zum Beispiel ist Array ein Object, sodass Sie die hasOwnProperty()-Methode verwenden können, um zu prüfen, ob ein Index existiert:
-    */
 
-    
+      /** 
+       * * Iterieren über Objekt
+       * 
+       * Bei Objekten iterierst Du typischerweise über Object.keys oder Object.entries.
+      */
+      console.info("\n***** Iterieren über Objekt *****");
 
-    /** 
-     * * Iterieren über Objekt
-     * 
-     * Bei Objekten iterierst Du typischerweise über Object.keys oder Object.entries.
-    */
-    // console.info("\n***** Iterieren über Objekt *****");
+      const stats = { wins: 12, losses: 3, draws: 1 };
 
-    const stats = { wins: 12, losses: 3, draws: 1 };
+      console.log("for...in:");
+      for (const k in stats) {
+        console.log(k, "=>", stats[k]);
+      }
 
-    
+      console.log("forEach\nObject.keys:");
+      Object.keys(stats).forEach(k => console.log(k, "=>", stats[k]));
 
-    /** 
-     * * Map als Alternative (besser für viele dynamische Keys)
-     * 
-     * Map ist oft sauberer, wenn Du viele dynamische Keys hast, Key-Typen gemischt sind, oder Einfügereihenfolge garantiert wichtig ist.
-    */
-    // console.info("\n***** Map als Alternative *****");
+      console.log("Object.entries:");
+      for (const [k, v] of Object.entries(stats)) {
+        console.log(k, "=>", v);
+      }
 
-    
-  </script>
+
+      /**
+       * * Map als Alternative (besser für viele dynamische Keys)
+       *
+       * Map ist oft sauberer, wenn Du viele dynamische Keys hast, Key-Typen gemischt sind, oder Einfügereihenfolge garantiert wichtig ist.
+      */
+      console.info("\n***** Map als Alternative *****");
+
+      const pricesBySku = new Map();
+
+      pricesBySku.set("SKU-100", 19.99);
+      pricesBySku.set("SKU-100", 29.99);
+      //anzahl
+      console.log("Map size", pricesBySku.size);
+      //zugriff
+      console.log("Pries für SKU-100:", pricesBySku.get("SKU-100"));
+      // über map iterieren
+      console.log("Map iterieren:");
+      for (const [sku, price] of pricesBySku.entries()) {
+        console.log(sku, "=>", price);
+      }
+
+      //uebung
+
+      console.info("\n***** Objekt als Key-Value (\"assoziativ\") *****");
+      const book = {
+        title: "Big",
+        author: "Lebovski",
+        year: 1111
+      };
+      console.log("forEach\nObject.book:");
+      Object.keys(book).forEach(k => console.log(k, "=>", book[k]));
+      console.log("Keys:", Object.keys(book));
+      console.log("book: ", book);
+      console.log("Title: ", book.title);
+      console.log("Author: ", book["author"]);
+      book.year = book.year + 1;
+      console.log("year + 1:", book.year);
+
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>

@@ -25,67 +25,110 @@
       </p>
     </section>
     <script>
-    /** 
-     * * 2D-Array: Tabelle / Matrix 
-     * */
-    console.info("\n***** 2D-Array: Tabelle / Matrix *****");
+      /** 
+       * * 2D-Array: Tabelle / Matrix 
+       * */
+      console.info("\n***** 2D-Array: Tabelle / Matrix *****");
 
-    const grid = [
-      [1, 2, 3],
-      [4, 5, 6],
-      [7, 8, 9]
-    ];
-
-
-    
-
-    /**
-     * * Iterieren über 2D: verschachtelte Schleifen
-    */
-    // console.info("\n***** Iterieren über 2D: verschachtelte Schleifen *****");
-
-    const table = [
-      ["Name", "Punkte"],
-      ["Anna", 12],
-      ["Ben", 9],
-    ];
-
-
-    // console.info("\n***** forEach verschachtelt: *****");
+      const grid = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]
+      ];
+      console.log("grid:", grid);
+      //zugriff
+      console.log("Element erste Zeile, zweite Spalte: ", grid[0][1]);
 
 
 
-    /**
-     * * 3D-Array: Ebenen / Seiten / Frames
-     * 
-     * 3D-Arrays findest Du z.B. bei Levels in Spielen oder Zeitscheiben (Frame-by-frame).
-    */
-    // console.info("\n***** 3D-Array: Ebenen / Seiten / Frames *****");
+      /**
+       * * Iterieren über 2D: verschachtelte Schleifen
+      */
+      // console.info("\n***** Iterieren über 2D: verschachtelte Schleifen *****");
 
- 
+      const table = [
+        ["Name", "Punkte"],
+        ["Anna", 12],
+        ["Ben", 9],
+      ];
+      console.info("\n*** Doppelte for Schleife***");
+      for (let r = 0; r < table.length; r++) {
+        for (let c = 0; c < table[r].length; c++) {
+          console.log(`[${r}][${c}] = `, table[r][c]);
+        }
+      }
 
-    /**
-     * * Praktisch: Array von Objekten (oft besser lesbar)
-     * 
-     * Für echte Daten ist ein Array von Objekten häufig leichter zu verstehen als eine „Matrix“ aus rohen Werten.
-    */
+      console.info("\n***** forEach verschachtelt: *****");
+      table.forEach((row, r) => {
+        row.forEach((cell, c) => console.log(`[${r}][${c}] = `, cell));
+      });
 
-    // console.info("\n***** Praktisch: Array von Objekten (oft besser lesbar) *****");
 
-    const users = [
-      { id: 1, name: "Anna", skills: ["HTML", "CSS"] },
-      { id: 2, name: "Ben", skills: ["JS", "Node"] },
-      { id: 3, name: "Cynthia", skills: ["PHP", "Python", "JS"] },
-    ];
-  
-    
-    /**
-     * ! Übungen
-     * ? Kap03 (nur die Übungen 2 und 3) und 
-     * ? Übungsaufgaben 1.5 u_for, 1.6 u_tabelle
-     */
-    
-  </script>
+
+      /**
+       * * 3D-Array: Ebenen / Seiten / Frames
+       * 
+       * 3D-Arrays findest Du z.B. bei Levels in Spielen oder Zeitscheiben (Frame-by-frame).
+      */
+      console.info("\n***** 3D-Array: Ebenen / Seiten / Frames *****");
+
+      const cube = [
+        [//enbene 0
+          ["a0", "a1"],
+          ["a3", "a4"]
+
+        ],
+        [
+          ["b0", "b1"],
+          ["b3", "b4"]
+          //ebene 1
+        ]
+      ];
+      //zugriff
+      console.log("Ebene1, Seite 0, Frame1 ", cube[1][0][1]);
+
+      /**
+       * * Praktisch: Array von Objekten (oft besser lesbar)
+       * 
+       * Für echte Daten ist ein Array von Objekten häufig leichter zu verstehen als eine „Matrix“ aus rohen Werten.
+      */
+
+      // console.info("\n***** Praktisch: Array von Objekten (oft besser lesbar) *****");
+
+      const users = [
+        { id: 1, name: "Anna", skills: ["HTML", "CSS"] },
+        { id: 2, name: "Ben", skills: ["JS", "Node"] },
+        { id: 3, name: "Cynthia", skills: ["PHP", "Python", "JS"] },
+      ];
+
+      console.log("2. Users, 1. Skill:", users[1].skills[0]);
+
+      const allSkills = users.flatMap(u => u.skills);
+      console.log("Alle Skills (flatMap):", allSkills);
+
+      /**
+       * ! Übungen
+       * ? Kap03 (nur die Übungen 2 und 3) und 
+       * ? Übungsaufgaben 1.5 u_for, 1.6 u_tabelle
+       */
+      console.log("Uebung");
+      const seats = [
+        [1, 2, 3],
+        [4, 5, 6]
+      ];
+      console.log("seats:", seats);
+      //zugriff
+      seats[1][2] = 99;
+      console.log("Reihe 2, Spalte 3: ", seats[1][2]);
+      let sum = 0;
+      for (let u = 0; u < seats.length; u++) {
+        for (let j = 0; j < seats[u].length; j++) {
+          sum += seats[u][j];
+        }
+      }
+      console.log("Summe", sum);
+
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
