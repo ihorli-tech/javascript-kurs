@@ -20,17 +20,36 @@
     <h3>continue</h3>
     <p>
       <script>
+        let count = 0;
+        for (let i = 0; i < 5; i++) {
+          if (i === 2) {
+            continue;
+          }
+        }
+        let z = 5;
+        for (let i = -3; i < 4; i++) {
+          if (i === 0) {
+            continue;
+          }
+          let erg = z / i;
+          document.write(`${erg}<br>`);
+        }
 
-
-    </script>
+      </script>
     </p>
     <h3>break</h3>
 
     <p>
       <script>
+        let i = 0;
+        count = 0;
+        while (i < 5) {
+          if (i === 2) break;
+          document.write(`i: ${i}`);
+          i++;
+        }
 
-
-    </script>
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>
