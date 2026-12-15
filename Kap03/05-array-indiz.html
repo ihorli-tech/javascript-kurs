@@ -27,15 +27,24 @@
     <script>
       // Array anlegen & auslesen
       console.info("\n***** Array anlegen & ausgeben *****");
-      const colors = []
+      const colors = ["rot", "grün", "blau"];
+      console.log("colors: ", colors);
+      console.log(colors[0]);
+      console.log(colors[colors.length - 1]);
 
       // Achtung bei length
       // console.info("\n***** Achtung bei length ***** ");
-
+      console.info("\nAchtung");
+      const names = ["name", "name2", "name3"];
+      console.log(names);
+      names[42] = "dieter"
 
       // Ändern, hinzufügen, entfernen
-      // console.info("\n***** Ändern, hinzufügen, entfernen *****");
+      console.info("\n***** Ändern, hinzufügen, entfernen *****");
       const fruits = ['Apfel', 'Birne'];
+      console.log(fruits);
+
+
 
 
       /**
@@ -67,25 +76,41 @@
       // Durchlaufen
       // console.info("\n***** Durchlaufen *****");
       const nums = [10, 20, 30, 40];
+      console.log("for (Index):");
+      for (let i = 0; i < nums.length; i++) {
+        console.log("i = ", i, "value = ".nums[i]);
+      }
+      console.log("for...of (wert)");
+      for (const n of muns) {
+        console.log("value: ", n);
+      }
+      console.log("forEach (Callback):");
+      nums.forEach((n, i) => {
+        console.log("i: ", i, "value:", n);
+
+      });
 
 
 
       // map / filter / reduce
       // console.info("\n***** map / filter / reduce *****");
-      const prices = [9.99, 14.5, 3.2, 20];
+
+
 
 
       /**
        * Die map()-Methode von Array-Instanzen erstellt ein neues Array, das mit den Ergebnissen einer bereitgestellten Funktion befüllt wird, welche auf jedes Element des aufrufenden Arrays angewendet wird. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/map
        */
-
+      const prices = [9.99, 14.5, 3.2, 20];
+      const withTax = prices.map(p => Math.round(p * 1.19 * 100) / 100);
+      console.log("withTax (map):", withTax);
 
 
       /**
        * Die filter()-Methode von Array-Instanzen erstellt eine flache Kopie eines Teils eines gegebenen Arrays, das auf die Elemente des gegebenen Arrays gefiltert ist, die den Test bestehen, der von der bereitgestellten Funktion implementiert wurde. https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
        */
 
-
+      const expensive = prices.filter(p => p >= 10);
 
       /**
        * Die reduce() Methode von Array Instanzen führt eine vom Benutzer bereitgestellte "Reducer"-Callback-Funktion für jedes Element des Arrays in Reihenfolge aus und übergibt den Rückgabewert der vorhergehenden Berechnung. Das Endergebnis des Ausführens des Reducers über alle Elemente des Arrays ist ein einzelner Wert.
@@ -94,6 +119,15 @@
        * 
        * https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce
        */
+      const sum = prices.reduce((acc, p) => acc + p, 0);
+      //uebung
+      const names = ["Jo", "Jony"];
+      const count = name.push("cows");
+      console.log(count);
+      console.log(name);
+
+      name.push("chickens", "cats", "dogs");
+      console.log(animals);
 
 
     </script>
