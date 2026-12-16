@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function mittelwert(zahl1, zahl2, zahl3) {
+            let ergebnis = (zahl1 + zahl2 + zahl3) / 3;
+            return ergebnis;
+        }
+        function summe(zahl1, zahl2, zahl3) {
+            let ergebnisSumme = (zahl1 + zahl2 + zahl3);
+            return ergebnisSumme;
+        }
+
+    </script>
+</head>
+
+<body>
+    <script>
+        let a = parseFloat(prompt("Zahl eingeben"));
+        let b = parseFloat(prompt("Zahl eingeben"));
+        let c = parseFloat(prompt("Zahl eingeben"));
+
+        let m = mittelwert(a, b, c);
+        let s = summe(a, b, c);
+
+        document.write("Mittelwert ist: " + m + "<br>");
+        document.write("Summe ist: " + s);
+    </script>
+</body>
+
+</html>

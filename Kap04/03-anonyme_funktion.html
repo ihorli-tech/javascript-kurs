@@ -25,71 +25,115 @@
     </section>
     <script>
 
-    "use strict";
+      "use strict";
 
-    /*
-      Funktionen in Ausdrücken
-      ========================
-      - Funktionsdefinition wird einer Variablen zugewiesen
-      - Kann anonym sein
-      - Wird oft als Callback verwendet
-    */
+      /*
+        Funktionen in Ausdrücken
+        ========================
+        - Funktionsdefinition wird einer Variablen zugewiesen
+        - Kann anonym sein
+        - Wird oft als Callback verwendet
+      */
 
-    // 1. Function Expression (anonyme Funktion)
-    console.info("\n***** 1. Function Expression (anonyme Funktion) *****");
-
-    
-    
-    // 2. Arrow Function (Kurzschreibweise)
-    // console.info("\n***** 2. Arrow Function (Kurzschreibweise) *****");
-
-  
-
-    // 3. Arrow Function mit implizitem return
-    // console.info("\n***** 3. Arrow Function mit implizitem return *****");
-
-    // Klammern können bei ausschließlich einem Parameter weggelassen werden
-    // Pfeil-Operator impliziert ein return
-    
-    
-
-    // 4. Funktion als Ausdruck in einem Array
-    // console.info("\n***** 4. Funktion als Ausdruck in einem Array *****");
-
-    
-    
-
-    // 5. Funktion als Parameter (Callback)
-    // console.info("\n***** 5. Funktion als Parameter (Callback) *****");
-
-    
-
-    // 6. Bedingte Funktionszuweisung
-    // console.info("\n***** 6. Bedingte Funktionszuweisung *****");
-        
+      // 1. Function Expression (anonyme Funktion)
+      console.info("\n***** 1. Function Expression (anonyme Funktion) *****");
+      const quadrat = function (zahl) { return zahl * zahl; }
+      console.log(quadrat(10));
 
 
-    // 7. Typischer Praxisfall: filter / map mit Funktionen in Ausdrücken
-    // console.info("\n***** 7. Typischer Praxisfall: filter / map mit Funktionen in Ausdrücken *****");
+      // 2. Arrow Function (Kurzschreibweise)
+      console.info("\n***** 2. Arrow Function (Kurzschreibweise) *****");
 
-    const users = [
-      { name: "Anna", active: true },
-      { name: "Ben", active: false },
-      { name: "Chris", active: true },
-    ];
+      const mult = (a, b) => {
+        return a * b;
+      }
+      console.log("mult(4, 6): ", mult(4, 6));
 
 
-    // 8. Merksatz:
-    // „Eine Funktion in einem Ausdruck existiert erst ab der Stelle,
-    //  an der sie der Variablen zugewiesen wird.“
+      // 3. Arrow Function mit implizitem return
+      console.info("\n***** 3. Arrow Function mit implizitem return *****");
+      const square = n => n * n;
+      console.log("square(7): ", aquare(7));
 
-    /**
-     * ! Übungen
-     * ? Bonuskapitel 1.7 u_funktion, 1.8 u_destrukturierung
-     * ? Kap04
-    */
+      // Klammern können bei ausschließlich einem Parameter weggelassen werden
+      // Pfeil-Operator impliziert ein return
 
-  </script>
+
+
+      // 4. Funktion als Ausdruck in einem Array
+      console.info("\n***** 4. Funktion als Ausdruck in einem Array *****");
+
+      const operations = [
+        x => x + 1,
+        x => x * 2,
+        x => x - 3
+      ];
+
+      let value = 10;
+      operations.forEach(fn => {
+        value = fn(value);
+      })
+
+      console.log("Ergebnis: ", value);
+
+
+
+      // 5. Funktion als Parameter (Callback)
+      console.info("\n***** 5. Funktion als Parameter (Callback) *****");
+
+      const calculate = function (a, b, operation) {
+        return operation(a, b);
+      }
+
+      const result1 = calculate(8, 2, (x, y) => x / y);
+      const result2 = calculate(8, 2, function (x, y) {
+        return x - y;
+      });
+      const result3 = calculate(8, 2, (x, y) => x ъ y);
+
+      console.log("calculate Arrow ", result1);
+      console.log("calculate Arrow ", result2);
+      console.log("calculate Arrow ", result3);
+
+      // 6. Bedingte Funktionszuweisung
+      console.info("\n***** 6. Bedingte Funktionszuweisung *****");
+
+      let isAdmin = true;
+      const getGreeting = isAdmin
+        ? function () {
+          return "HI Admin";
+        }
+        : function () {
+          return "Hi Benutzer"
+        }
+      console.log(getGreeting());
+
+      // 7. Typischer Praxisfall: filter / map mit Funktionen in Ausdrücken
+      // console.info("\n***** 7. Typischer Praxisfall: filter / map mit Funktionen in Ausdrücken *****");
+
+      const users = [
+        { name: "Anna", active: true },
+        { name: "Ben", active: false },
+        { name: "Chris", active: true },
+      ];
+
+      const activeUserNames = users
+        .filter(u => u.active)
+        .map(u => u.name);
+      console.log("Aktive: ", activeUserNames);
+
+
+      // 8. Merksatz:
+      // „Eine Funktion in einem Ausdruck existiert erst ab der Stelle,
+      //  an der sie der Variablen zugewiesen wird.“
+
+      /**
+       * ! Übungen
+       * ? Bonuskapitel 1.7 u_funktion, 1.8 u_destrukturierung
+       * ? Kap04
+      */
+
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>

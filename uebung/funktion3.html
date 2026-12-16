@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function absatzAusgabe(...texte) {
+            for (let i = 0; i < texte.length; i++) {
+                document.write("<p>" + texte[i] + "</p>");
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <script>
+        absatzAusgabe("Absatz1", "Absatz2", "Absatz3");
+    </script>
+</body>
+
+</html>
