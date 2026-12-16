@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <title>Lokale und globale Variablen</title>
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="../css/kurs-navigation.css">
   <link rel="stylesheet" href="../css/style.min.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrapper">
@@ -23,79 +25,112 @@
     </section>
     <script>
 
-    "use strict";
+      "use strict";
 
-    /*
-      Globale vs. lokale Variablen
-      ===========================
-    */
+      /*
+        Globale vs. lokale Variablen
+        ===========================
+      */
 
-    // ---------------------------
-    // 1. Globale Variable
-    // ---------------------------
-    
-    // Wird im Top-Level Scope definiert
-    console.info("\n***** Globale Variable *****");
-    
-    
-    
+      // ---------------------------
+      // 1. Globale Variable
+      // ---------------------------
 
-    // ---------------------------
-    // 2. Lokale Variable (Function Scope)
-    // ---------------------------
+      // Wird im Top-Level Scope definiert
+      console.info("\n***** Globale Variable *****");
 
-    // console.info("\n***** Lokale Variable *****");
+      let counter = 0;
+
+      function incrementCounter() {
+        counter++;
+        console.log("inside function: ", counter);
+      }
+      incrementCounter();
+
+      console.log("outside function: ", counter);
+
+
+      // ---------------------------
+      // 2. Lokale Variable (Function Scope)
+      // ---------------------------
+
+      console.info("\n***** Lokale Variable *****");
+      function createMessage() {
+        let message = "Hallo";
+        console.log("inside function: ", message);
+
+      }
+      createMessage();
+
+      // ne rabotajet console.log("outside function: ", message);
+
+      // ---------------------------
+      // 3. Gleicher Name, anderer Scope
+      // ---------------------------
+
+      console.info("\n***** Gleicher Name, anderer Scopen *****");
+
+      let status = "global";
+      function checkStatus() {
+        let status = "local";
+        console.log("inside: ", status);
+      }
+      checkStatus();
+      console.log("outside: ", status);
+
+
+      // ---------------------------
+      // 4. Block Scope mit let / const
+      // ---------------------------
+
+      console.info("\n***** Block Scope mit let / const *****");
+      if (true) {
+        let x = 10;
+        const y = 20;
+        console.log("inside", x, y);
+      }
+      //tut ne rab
 
 
 
-    // ---------------------------
-    // 3. Gleicher Name, anderer Scope
-    // ---------------------------
+      // ---------------------------
+      // 5. Typischer Fehler: ungewollte globale Variable
+      // ---------------------------
 
-    // console.info("\n***** Gleicher Name, anderer Scopen *****");
+      console.info("\n***** Typischer Fehler: ungewollte globale Variable *****");
+      function badExample() {
+        leakedValue = 42;
+      }
 
-    
-    
+      // badExample();
+      // console.log("bad var:", leakedValue);
 
-    // ---------------------------
-    // 4. Block Scope mit let / const
-    // ---------------------------
 
-    // console.info("\n***** Block Scope mit let / const *****");
+      // ---------------------------
+      // 6. Besseres Muster: Rückgabewert statt global
+      // ---------------------------
 
-    
-    
+      console.info("\n***** Besseres Muster: Rückgabewert statt global *****");
 
-    // ---------------------------
-    // 5. Typischer Fehler: ungewollte globale Variable
-    // ---------------------------
+      function calculateTotal(price, taxRate) {
+        let total = price * (1 + taxRate);
+        return total;
+      }
 
-    // console.info("\n***** Typischer Fehler: ungewollte globale Variable *****");
+      const result = calculateTotal(100, 0.19);
+      console.log("total: ", result);
 
-    
-    
-    // badExample();
-    // console.log("bad var:", leakedValue);
-    
+      // ---------------------------
+      // Merksätze
+      // ---------------------------
+      // • Globale Variablen gelten überall – sind aber fehleranfällig
+      // • Lokale Variablen leben nur in Funktion oder Block
+      // • Gleicher Name ≠ gleiche Variable (Scope!)
+      // • Immer let / const benutzen
 
-    // ---------------------------
-    // 6. Besseres Muster: Rückgabewert statt global
-    // ---------------------------
-
-    // console.info("\n***** Besseres Muster: Rückgabewert statt global *****");
-
-    
-
-    // ---------------------------
-    // Merksätze
-    // ---------------------------
-    // • Globale Variablen gelten überall – sind aber fehleranfällig
-    // • Lokale Variablen leben nur in Funktion oder Block
-    // • Gleicher Name ≠ gleiche Variable (Scope!)
-    // • Immer let / const benutzen
-
-  </script>
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
+
 </html>
