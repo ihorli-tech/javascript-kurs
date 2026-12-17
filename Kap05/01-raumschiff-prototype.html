@@ -19,9 +19,29 @@
     <p>
       <script>
 
-    
-    
-  </script>
+        function Raumschiff(name, modell) {
+          this.name = name;
+          this.modell = modell;
+          this.entfernung = 0;
+
+
+          //methode
+          this.entfernen = function (lichtjahre) {
+            this.entfernung += lichtjahre;
+            return `${this.name} ist jetzt ${this.entfernung} Entfernt`
+          }
+
+        }
+
+        const enterprise = new Raumschiff("Enterptise", "ModellNummer1");
+        const voyager = new Raumschiff("voyager", "ModellNummer2");
+        document.write(enterprise.name, "Modell:", enterprise.modell);
+        document.write(voyager.name, "Modell:", voyager.modell);
+
+        document.write(enterprise.entfernen(5));
+        document.write(voyager.entfernen(5));
+
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>

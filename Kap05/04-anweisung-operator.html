@@ -25,25 +25,40 @@
     </section>
     <script src="js/Kunde.js"></script>
     <script>
-    const kd = new Kunde("Meier", "Hans", 65, "männlich");  
+      const kd = new Kunde("Meier", "Hans", 65, "männlich");
 
-    console.info("\n***** Kontrolle, ob die Eigenschaften existieren ***** ");
+      console.info("\n***** Kontrolle, ob die Eigenschaften existieren ***** ");
 
-
-
-    // console.info("\n***** Objekteigenschaften auslesen mit \"for...in...\" ***** ");
-
-
-    // console.info("\n***** Objekteigenschaften suchen mit \"in\" ***** ");
+      if (kd.name) {
+        console.info('Die "name" existiert');
+      }
 
 
+      console.info("\n***** Objekteigenschaften auslesen mit \"for...in...\" ***** ");
+      for (eigenschaft in kd) {
+        console.log(` Name der Eigenschaft: ${eigenschaft}, wert: ${kd[eigenschaft]}`)
+      }
 
-    // console.info("\n***** Objetinstanz kontrollieren mit \"instanceof\" ***** ");
+      console.info("\n***** Objekteigenschaften suchen mit \"in\" ***** ");
+
+      if ("alter" in kd) {
+        console.info('K-Objekt in konstante "kd" besitzt die "alter"');
+      }
+      if ("haarschnitt" in kd) {
+        console.info('K-Objekt in konstante "kd" besitzt die "haarschnitt"');
+      } else {
+        console.info('K-Objekt in konstante "kd" besitzt kein die "haarschnitt"');
+      }
+
+      console.info("\n***** Objetinstanz kontrollieren mit \"instanceof\" ***** ");
+      if (kd instanceof Kunde) {
+        console.info('"kd" ist instanz der klassevon "kunde"');
+      }
 
 
-    
-    
-  </script>
+
+
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>

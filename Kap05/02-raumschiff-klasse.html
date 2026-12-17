@@ -19,9 +19,40 @@
     <p>
       <script>
 
-    
-    
-  </script>
+        class Raumschiff {
+          // konstruktor methode
+          constructor(name, modell, kapitan) {
+            this.name = name;
+            this.modell = modell;
+            this.kapitan = kapitan;
+            this.entfernung = 0;
+          }
+          setEntfenrung(lichtjare) {
+            this.entfernung += lichtjare;
+            return `${this.name} => aktuelle Reise: ${lichtjare} Lichtjare -> Entfernung: ${this.entfernung} Lichtjare<br>`
+          }
+        }
+        class Person {
+          constructor(name, vorname, lebensform) {
+            this.name = name;
+            this.vorname = vorname;
+            this.lebensform = lebensform;
+          }
+        }
+
+        const k1 = new Person("kirk", "jonson", "mensch");
+        const k2 = new Person("jo", "jonson", "mensch");
+
+        const enterprise = new Raumschiff("U.S.S Enterprise", "ModellNummer1", k1);
+        const voyager = new Raumschiff("U.S.S Voyager", "ModellNummer2", k2);
+
+        document.write(enterprise.name, "Modell", enterprise.modell);
+        document.write(voyager.name, "Modell", voyager.modell);
+        document.write(voyager.kapitan.vorname, "Modell", voyager.kapitan.name);
+
+        document.write(enterprise.setEntfenrung(10));
+        document.write(voyager.setEntfenrung(20));
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <title>Prototypen, Eigenschaften und Methoden</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrapper">
+            <h1>Prototypen, Eigenschaften und Methoden</h1>
+        </div>
+    </header>
+    <main class="wrapper">
+        <p>
+            <script>
+
+                function Raumschiff(name, modell) {
+                    this.name = name;
+                    this.modell = modell;
+                    this.entfernung = 0;
+                    this.zurueck = 0;
+
+
+                    //methode
+                    this.entfernen = function (lichtjahre) {
+                        this.entfernung += lichtjahre;
+                        return `${this.name} ist jetzt ${this.entfernung} Entfernt`
+                    }
+                    this.zurueck = function (lichtjahre) {
+                        this.entfernung -= lichtjahre;
+                        if (this.entfernung > 0) {
+                            return `${this.name} ist jetzt ${this.entfernung} Entfernt`
+                        }
+                        if (this.entfernung === 0) {
+                            return `${this.name} ist jetzt fast zu Hause`
+                        }
+                        else {
+                            return `${this.name} ist jetztzu Hause`
+                        }
+
+                    }
+
+                }
+
+                const enterprise = new Raumschiff("Enterptise", "ModellNummer1");
+                const voyager = new Raumschiff("voyager", "ModellNummer2");
+                document.write(enterprise.name, "Modell:", enterprise.modell);
+                document.write(voyager.name, "Modell:", voyager.modell);
+
+                document.write(enterprise.entfernen(5));
+                document.write(voyager.entfernen(5));
+
+            </script>
+        </p>
+    </main>
+    <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>

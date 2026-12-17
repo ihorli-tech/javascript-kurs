@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        class Rechteck {
+            constructor(posx, posy, width, height) {
+                this.posx = posx;
+                this.posy = posy;
+                this.width = width;
+                this.height = height;
+
+            }
+            verbreitern(wert) {
+                this.width += wert;
+            }
+            erhoehen(wert) {
+                this.erhoehen += wert;
+            }
+            skalieren(faktor) {
+                this.width *= faktor;
+                this.height *= faktor;
+            }
+            verschieben(dx, dy) {
+                this.posx += dx;
+                this.posy += dy;
+            }
+            toString() {
+                return `Ort: (${this.posx}/${this.posy}, Größe: ${this.width}/${this.height} )`;
+            }
+        }
+
+
+
+        const rEins = new Rechteck(50, 10, 100, 200);
+        document.write(rEins + "<br>");
+        rEins.verbreitern(50);
+        document.write(rEins + "<br>");
+        rEins.erhoehen(20);
+        document.write(rEins + "<br>");
+        rEins.skalieren(1.5);
+        document.write(rEins + "<br>");
+        rEins.verschieben(20, 80);
+        document.write(rEins);
+    </script>
+    </p>
+</body>
+
+</html>
