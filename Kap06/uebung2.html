@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="sprueche.js"></script>
+</head>
+
+<body>
+    <h1>Spruch des Tages</h1>
+    <div id="spruchContainer"></div>
+    <div id="UHR"></div>
+    <script>
+        function getRandomSpruch() {
+            let ZufalSpruch = Math.floor(Math.random() * schprueche.length)
+            return schprueche[ZufalSpruch];
+        }
+        let spruch = getRandomSpruch();
+        document.getElementById("spruchContainer").innerHTML = spruch;
+
+        function zeigeZeit() {
+            let jetzt = new Date();
+
+            const stunden = String(jetzt.getHours()).padStart(2, "0");
+            const minuten = String(jetzt.getMinutes()).padStart(2, "0");
+            const sekunden = String(jetzt.getSeconds()).padStart(2, "0");
+
+            const zeitString = stunden + ":" + minuten + ":" + sekunden;
+
+            document.title = "Zeit: " + zeitString;
+
+            document.getElementById("UHR").innerHTML = "Aktuelle Zeit" + zeitString;
+
+            setTimeout(zeigeZeit, 1000);
+        }
+        zeigeZeit();
+
+    </script>
+</body>
+
+</html>

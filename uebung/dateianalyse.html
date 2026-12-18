@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/kurs-navigation.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //const dateiname = "Urlaub.Sommer.2026.JPG";
+        //const dateiname = "startseite.HTML";
+        //const dateiname = "kursunterlagen.pdf";
+        const dateiname = "notizen.txt";
+        document.write("dateiname = " + dateiname + "<br>"
+            + "<code>dateiname.length</code>           = " + dateiname.length + " Zeichen<br>"
+            + "<code>dateiname.indexOf('.')</code>     = " + dateiname.indexOf(".") + ". Stelle<br>"
+            + "<code>dateiname.lastIndexOf('.')</code>     = " + dateiname.lastindexOf(".") + ". Stelle<br>"
+            + "<code>dateiname.slice(0, lastDotIndex)</code>      = " + dateiname.slice(0, lastDotIndex) + "<br>"
+            + "<code>dateiname.substr(lastDotIndex + 1, toLowerCase)</code>     = " + dateiname.substring(lastDotIndex + 1).toLowerCase() + "<br>"
+        );
+    </script>
+    <div id="result"></div>
+    <script>
+        const nameLength = dateiname.length;
+        const firstDotIndex = dateiname.indexOf(".");
+        const lastDotIndex = dateiname.lastIndexOf(".");
+        const fileNameOnly = dateiname.slice(0, lastDotIndex);
+        const fileExtension = dateiname.substring(lastDotIndex + 1).toLowerCase();
+
+        const fileTypes = {
+            jpg: "Bilddatei",
+            jpeg: "Bilddatei",
+            png: "Bilddatei",
+            webp: "Bilddatei",
+            html: "HTML-Dokument",
+            htm: "HTML-Dokument",
+            pdf: "PDF-Dokument"
+        };
+
+        let fileType = fileTypes[fileExtension] || "Unbekannter Dateityp";
+
+
+        const htmlOutput = `
+            <ul>
+                <li><strong>Dateiname:</strong> ${dateiname}</li>
+                <li><strong> Anzahl des Zeichens:</strong> ${nameLength}</li>
+                <li><strong> Index(.1):</strong> ${firstDotIndex}</li>
+                <li><strong> Index(.2):</strong> ${lastDotIndex}</li>
+                <li><strong> Nur Dateiname:</strong> ${fileNameOnly}</li>
+                <li><strong> Dateiendung:</strong> ${fileExtension}</li>
+                <li><strong> Dateityp:</strong> ${fileType}</li>
+            </ul>
+        `;
+        document.getElementById("result").innerHTML = htmlOutput;
+    </script>
+
+
+
+
+    <script src="../js/kurs-navigation.js"></script>
+</body>
+
+</html>

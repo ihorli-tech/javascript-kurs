@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <title>Objekt:window, Methode:setTimeout()</title>
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="../css/kurs-navigation.css">
   <link rel="stylesheet" href="../css/style.min.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrapper">
@@ -19,17 +21,43 @@
     <p id="time"></p>
     <script type="text/javascript">
 
-    function zeitVorbei()
-    {
-      return "Die Zeit ist abgelaufen...";
-    }
-    
-	// ! Hier Script eintragen
-  
-  
-  
-  </script>
+      function zeitVorbei() {
+        return "Die Zeit ist abgelaufen...";
+      }
+
+      // ! Hier Script eintragen
+      window.setTimeout(() => {
+        document.querySelector("#output").textContent = zeitVorbei();
+      }, 5000);
+
+      let i = 5;
+      function countdown() {
+        if (i > 0) {
+          i--;
+          document.querySelector("#output").textContent = i;
+          setTimeout(countdown, 1000);
+        }
+      }
+      countdown();
+
+      function clock() {
+        const currentDate = new Date();
+        const h = currentDate.getHours().toString().padStart(2, "0");
+        const m = currentDate.getMinutes().toString().padStart(2, "0");
+        const s = currentDate.getSeconds().toString().padStart(2, "0");
+
+        return `${h}:${m}:${s}`;
+      }
+
+      window.setInterval(() => {
+        document.querySelector('#time').textContent = clock();
+
+      }, 1000);
+
+
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
+
 </html>

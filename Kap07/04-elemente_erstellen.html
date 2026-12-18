@@ -21,9 +21,27 @@
     <p>
       <script>
 
-	
-    
-  </script>
+        const bildquelle = document.createAttribute("src");
+        bildquelle.nodeValue = "images/b1.jpg";
+
+        const alternativtext = document.createAttribute("alt");
+        alternativtext.nodeValue = "Am Fluss";
+
+        let bild = document.createElement("img");
+
+        bild.setAttributeNode(bildquelle);
+        bild.setAttributeNode(alternativtext);
+
+        const u2 = document.createElement("h2")
+        const text = document.createTextNode("Erstellen von Knoten mit Methoden DOM");
+
+        // als kind hinzufügen
+        u2.appendChild(text);
+
+        // beide elemente dem Document anhängen
+        document.querySelector("body").appenChild(u2);
+        document.querySelector("body").appenChild(bild);
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>

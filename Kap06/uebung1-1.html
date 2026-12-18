@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let text = "Ä, Ö, Ü, ä, ö, ü";
+        Suche = new RegExp(/[ÄÖÜ]/gi);
+        document.write("<hr>Suche nach \"Ä\", \"Ö\" oder \"Ü\"<br>");
+
+        document.write(Suche.exec(text));
+        let replacements = {
+            'ä': 'ae',
+            'ö': 'oe',
+            'ü': 'üe',
+            'Ä': 'Ae',
+            'Ö': 'Oe',
+            'Ü': 'Ue'
+
+        }
+        let resultText = text.replace(Suche, match => replacements[match]);
+        document.write("Ergebnis: " + resultText);
+    </script>
+</body>
+
+</html>

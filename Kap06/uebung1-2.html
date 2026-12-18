@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <script>
+        function replaceUmlauts(text) {
+            return text
+                .replaceAll("ä", "ae")
+                .replaceAll("ö", "oe")
+                .replaceAll("ü", "ue")
+                .replaceAll("Ä", "Ae")
+                .replaceAll("Ö", "Oe")
+                .replaceAll("Ü", "Ue");
+        }
+
+        let originalText = "Mädchen, Öl und Übermut - Äpfel, Öfen, Übungen";
+        let convertedText = replaceUmlauts(originalText);
+
+
+        document.write("<strong>OR:</strong> " + originalText + "<br>");
+        document.write("<strong>Result:</strong> " + convertedText);
+    </script>
+
+</body>
+
+</html>
