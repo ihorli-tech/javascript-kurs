@@ -24,8 +24,17 @@
     <p>
       <script>
 
+        document.images[0].src = "images/b3.jpg";
 
-  </script>
+        const b = document.getElementById("b1");
+
+        b.onmouseenter = function () {
+          b.src = "images/b1.jpg";
+        }
+        b.onmouseout = function () {
+          b.src = "images/b2.jpg";
+        }
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>

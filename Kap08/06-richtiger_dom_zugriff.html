@@ -10,11 +10,13 @@
   <script>
     // ? onload ist ein Ereignis, welches gefeuert wird wenn das komplette Dokument inklusive aller eingebunden Skripte und Medien geladen wurde
 
-    window.onload = function() {
+    //window.onload = function() {
+    //document.getElementById("info").innerHTML = document.getElementsByTagName("img")[0].alt;
+    //}
+    document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("info").innerHTML = document.getElementsByTagName("img")[0].alt;
-    }
+    })
 
-    
   </script>
 </head>
 

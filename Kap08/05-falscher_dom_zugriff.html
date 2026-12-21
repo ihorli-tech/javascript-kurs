@@ -8,9 +8,6 @@
   <link rel="stylesheet" href="../css/style.min.css">
   <link rel="stylesheet" href="../css/kurs-praxis.css">
 
-  <script>
-    document.getElementById("info").innerHTML = document.getElementsByTagName("img")[0].alt;
-  </script>
 </head>
 
 <body>
@@ -27,6 +24,9 @@
       <figcaption id="info">Hier soll der Wert des <code>alt</code>-Attributes stehen.</figcaption>
     </figure>
   </main>
+  <script>
+    document.getElementById("info").innerHTML = document.getElementsByTagName("img")[0].alt;
+  </script>
   <script src="../js/kurs-navigation.js"></script>
 </body>
 
