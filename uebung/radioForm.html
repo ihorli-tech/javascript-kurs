@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio buttons</title>
+</head>
+
+<body>
+    <h1>Rechnungen mit Radiubuttons</h1>
+    <form id="calc">
+        <div>
+            <label for="zahl1">Erste Zahl</label>
+            <input type="text" id="zahl1" autocomplete="off">
+        </div>
+        <div>
+            <label for="zahl2">Zweite Zahl</label>
+            <input type="text" id="zahl2" autocomplete="off">
+        </div>
+        <fieldset>
+            <legend>Optionen</legend>
+            <label>
+                <input type="radio" name="operation" value="add" checked>
+                Addition (+)
+            </label>
+            <label><br>
+                <input type="radio" name="operation" value="sub" checked>
+                Subtaktion (-)
+            </label><br>
+            <label>
+                <input type="radio" name="operation" value="mul" checked>
+                Multiplikation (*)
+            </label><br>
+            <label>
+                <input type="radio" name="operation" value="div" checked>
+                Division3 (/)
+            </label>
+        </fieldset>
+        <div>
+            <button type="submit">Berechnen</button>
+        </div>
+        <div>
+            <label for="ergebnis">Ergebnis:</label>
+            <input type="text" id="ergebnis" readonly tabindex="-1">
+        </div>
+    </form>
+    <script>
+        "use strict"
+        function leseZahlOderNull(element) {
+            if (!element) {
+                return 0;
+            }
+            const text = element.value.trim().replace(",", ".");
+            if (text === "") {
+                return 0;
+            }
+            const wert = Number(text);
+            return Number.isFinite(wert) ? wert : 0;
+        }
+
+        const formular = document.getElementById("calc");
+        const feldZahl1 = document.getElementById("zahl1");
+        const feldZahl2 = document.getElementById("zahl2");
+        const feldSumme = document.getElementById("ergebnis");
+
+        formular.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const a = leseZahlOderNull(feldZahl1);
+            const b = leseZahlOderNull(feldZahl2);
+            const gewaehlt = document.querySelector('input[name="operation"]:checked');
+            const op = gewaehlt ? gewaehlt.value : "add";
+
+            let ergebnis;
+            switch (op) {
+                case "add":
+                    ergebnis = a + b;
+                    break;
+                case "sub":
+                    ergebnis = a - b;
+                    break;
+                case "mul":
+                    ergebnis = a * b;
+                    break;
+                case "div":
+                    ergebnis = b === 0 ? "Division durch 0" : a / b;
+                    break;
+                default:
+                    ergebnis = a + b;
+            }
+            feldSumme.value = String(ergebnis);
+        });
+
+    </script>
+</body>
+
+</html>
